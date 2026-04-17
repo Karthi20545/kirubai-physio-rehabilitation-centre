@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kirubai Physio & Rehabilitation Centre | Holistic Healing & Community Care</title>
+    <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #eef2f3 0%, #f9f7f3 100%);
+            color: #1e2a2e;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary-deep: #0F4C5C;
+            --primary-soft: #2A7F6E;
+            --accent-gold: #E6B17E;
+            --accent-terracotta: #C26A5A;
+            --dark-text: #1F3E3B;
+        }
+
+        /* Background image layer - subtle clinic atmosphere */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://t4.ftcdn.net/jpg/04/89/52/87/360_F_489528742_jvGXMdet8GTOO3WUF4PmK09141A4CLWl.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: -2;
+            pointer-events: none;
+        }
+        
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(230,177,126,0.05), rgba(15,76,92,0.02));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Logo styling - NEW LOGO with proper format */
+        .clinic-logo {
+            height: 55px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            border-radius: 20px;
+            background: rgba(255,248,235,0.8);
+            padding: 5px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        
+        .logo-main {
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #9B4B3E;
+            letter-spacing: -0.3px;
+        }
+        
+        .logo-tag {
+            font-size: 0.7rem;
+            color: #2A7F6E;
+            font-weight: 600;
+        }
+        
+        /* CENTER LOGO ANIMATION */
+        .animate-logo-center {
+            animation: centerGlowPop 0.9s cubic-bezier(0.21, 1.11, 0.38, 1) forwards;
+        }
+        
+        @keyframes centerGlowPop {
+            0% { transform: scale(0.85) translateY(-15px); opacity: 0; filter: blur(4px);}
+            40% { transform: scale(1.08) translateY(2px); opacity: 0.98;}
+            70% { transform: scale(0.98) translateY(0);}
+            100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0);}
+        }
+        
+        /* Navbar */
+        .navbar-glass {
+            background: rgba(255, 252, 245, 0.96);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+            padding: 0.6rem 0;
+            border-bottom: 2px solid rgba(198, 106, 90, 0.25);
+        }
+        
+        .btn-terracotta {
+            background: linear-gradient(105deg, #C26A5A, #A54E3F);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 8px 28px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .btn-terracotta:hover {
+            background: linear-gradient(105deg, #A54E3F, #8F3E30);
+            transform: translateY(-3px) scale(1.02);
+            color: white;
+        }
+        
+        .btn-community {
+            background: linear-gradient(105deg, #E6B17E, #C97E5A);
+            border: none;
+            color: #2c3e2f;
+            font-weight: 700;
+            padding: 12px 32px;
+            border-radius: 60px;
+            transition: all 0.3s;
+        }
+        .btn-community:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(105deg, #F2C094, #D98F64);
+        }
+        
+        /* Carousel with float animation */
+        .carousel-item img {
+            object-fit: cover;
+            height: 520px;
+            width: 100%;
+            filter: brightness(0.75);
+            transition: transform 8s ease;
+        }
+        .carousel-item.active img {
+            transform: scale(1.04);
+        }
+        .carousel-caption {
+            background: linear-gradient(115deg, rgba(15,76,92,0.8), rgba(42,127,110,0.75));
+            border-radius: 48px;
+            backdrop-filter: blur(8px);
+            bottom: 55px;
+            padding: 20px 40px;
+            animation: floatCaption 2.8s infinite alternate;
+        }
+        @keyframes floatCaption {
+            0% { transform: translateY(0px);}
+            100% { transform: translateY(-12px);}
+        }
+        
+        /* GALLERY CARDS - fixed width and height uniformity */
+        .gallery-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            height: 100%;
+            border: 1px solid #f0e0d0;
+            animation: cardFadeInUp 0.6s ease-out backwards;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 45px -12px rgba(15,76,92,0.3);
+            border-color: #E6B17E;
+        }
+        /* Uniform image dimensions for gallery */
+        .gallery-img {
+            height: 190px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.08);
+        }
+        .gallery-card .card-body {
+            padding: 1rem 1rem 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-card h5 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #0F4C5C;
+        }
+        .gallery-card p {
+            font-size: 0.85rem;
+            color: #5d6e6b;
+            margin-bottom: 0;
+        }
+        
+        @keyframes cardFadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Service Cards */
+        .service-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 48px;
+            transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            height: 100%;
+            border: 1px solid rgba(230, 177, 126, 0.5);
+        }
+        .service-card:hover {
+            transform: translateY(-14px) scale(1.02);
+            background: #ffffff;
+            box-shadow: 0 35px 50px -12px rgba(15,76,92,0.35);
+        }
+        
+        .card-img-icon {
+            background: linear-gradient(135deg, #EADBC6, #D9C5AD);
+            width: 85px;
+            height: 85px;
+            border-radius: 60% 40% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            transition: all 0.5s ease;
+        }
+        .service-card:hover .card-img-icon {
+            transform: scale(1.12) rotate(6deg);
+            background: linear-gradient(135deg, #F2E3D2, #E6C9AE);
+        }
+        .card-img-icon i {
+            font-size: 3rem;
+            color: #2A7F6E;
+            transition: all 0.3s;
+        }
+        .service-card:hover .card-img-icon i {
+            color: #C26A5A;
+            transform: scale(1.05);
+        }
+        
+        /* Section title animation */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            color: #0F4C5C;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 15%;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, #E6B17E, #C26A5A, #E6B17E);
+            border-radius: 4px;
+            animation: underlinePulse 2s infinite;
+        }
+        @keyframes underlinePulse {
+            0% { width: 40%; opacity: 0.6; left: 30%;}
+            100% { width: 70%; opacity: 1; left: 15%;}
+        }
+        
+        /* Info panels with float effect */
+        .info-panel {
+            background: #ffffffdd;
+            border-radius: 44px;
+            box-shadow: 0 25px 40px -14px rgba(0,0,0,0.1);
+            border: 1px solid rgba(198, 106, 90, 0.3);
+            transition: all 0.4s ease;
+        }
+        .info-panel:hover {
+            transform: translateY(-8px);
+            background: white;
+            box-shadow: 0 30px 45px -12px rgba(0,0,0,0.15);
+        }
+        
+        /* Doctor profile with pulse animation */
+        .doc-img-circle {
+            background: linear-gradient(145deg, #D9E3D4, #C4D2C1);
+            border-radius: 50%;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 5rem;
+            color: #0F4C5C;
+            animation: softGlowPulse 3s infinite alternate;
+            transition: all 0.3s;
+        }
+        .doc-img-circle:hover {
+            transform: scale(1.05);
+        }
+        @keyframes softGlowPulse {
+            0% { box-shadow: 0 12px 22px rgba(0,0,0,0.1); background: linear-gradient(145deg, #D9E3D4, #C4D2C1);}
+            100% { box-shadow: 0 0 0 12px rgba(42,127,110,0.2), 0 20px 32px rgba(0,0,0,0.15); background: linear-gradient(145deg, #F2E5D8, #EAD0B8);}
+        }
+        
+        /* Impact card with hover lift */
+        .impact-card {
+            background: linear-gradient(125deg, #FFF6EA, #FFEFE0);
+            border-radius: 56px;
+            border-left: 8px solid #C26A5A;
+            transition: all 0.5s ease;
+        }
+        .impact-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 30px 40px -18px rgba(194,106,90,0.3);
+        }
+        
+        /* Support cards */
+        .support-card {
+            background: white;
+            border-radius: 32px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            border: 1px solid #f0e0d0;
+            height: 100%;
+        }
+        .support-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #E6B17E;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+        }
+        .support-card i {
+            transition: transform 0.3s;
+        }
+        .support-card:hover i {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Floating background elements */
+        .bg-float-element {
+            position: fixed;
+            bottom: 10%;
+            right: 2%;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(230,177,126,0.12) 0%, rgba(42,127,110,0.05) 100%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+            animation: bgFloat 22s infinite alternate ease-in-out;
+        }
+        .bg-float-element-2 {
+            position: fixed;
+            top: 15%;
+            left: -80px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(194,106,90,0.08) 0%, rgba(15,76,92,0.05) 100%);
+            border-radius: 60% 40% 50% 50%;
+            z-index: -1;
+            pointer-events: none;
+            animation: bgFloatReverse 26s infinite alternate ease-in-out;
+        }
+        @keyframes bgFloat {
+            0% { transform: translate(0,0) rotate(0deg) scale(1);}
+            100% { transform: translate(-40px, -50px) rotate(12deg) scale(1.12);}
+        }
+        @keyframes bgFloatReverse {
+            0% { transform: translate(0,0) rotate(0deg) scale(1);}
+            100% { transform: translate(50px, 30px) rotate(-10deg) scale(1.1);}
+        }
+        
+        /* WhatsApp pulse animation */
+        .whatsapp-pulse {
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Float icon animation */
+        .float-icon {
+            animation: floatIcon 3s infinite ease-in-out;
+            display: inline-block;
+        }
+        @keyframes floatIcon {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Nav link hover */
+        .nav-link {
+            transition: all 0.3s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: #C26A5A;
+            transform: translateY(-2px);
+        }
+        
+        /* Badge animations */
+        .badge-cert {
+            background: #EDDDCE;
+            color: #8B5A2B;
+            font-weight: 600;
+            border-radius: 60px;
+            padding: 6px 14px;
+            transition: all 0.3s;
+        }
+        .badge-cert:hover {
+            transform: scale(1.05);
+            background: #E6B17E;
+            color: white;
+        }
+        
+        /* Marquee animation */
+        .marquee-tag {
+            background: #F5EDE4;
+            border-radius: 40px;
+            padding: 8px 12px;
+            white-space: nowrap;
+            overflow-x: auto;
+            display: flex;
+            gap: 12px;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: scrollMarquee 20s linear infinite;
+        }
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Social icons animation */
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            color: #2c3e2f;
+            margin: 0 4px;
+        }
+        .social-icons a:hover {
+            background: #C26A5A;
+            color: white;
+            transform: translateY(-5px) rotate(360deg);
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-item img { height: 340px; }
+            .doc-img-circle { width: 140px; height: 140px; font-size: 3.8rem; }
+            .gallery-img { height: 150px; }
+            .gallery-card h5 { font-size: 1rem; }
+            .logo-main { font-size: 1.1rem; }
+            .clinic-logo { height: 45px; }
+        }
+        
+        .moving-bg {
+            background: linear-gradient(115deg, #FDF8F0, #FEF3E4, #F6EDE2);
+            background-size: 200% 200%;
+            animation: waveGradient 12s ease infinite;
+        }
+        @keyframes waveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="moving-bg">
+
+<div class="bg-float-element"></div>
+<div class="bg-float-element-2"></div>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-glass py-2">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <div class="logo-brand d-flex align-items-center" id="animatedLogoContainer">
+                <!-- New Logo as requested: Using a medical + rehab themed custom base64 representation but with external valid rehab symbol (high-res icon) -->
+                <img src="C:\Users\karth\OneDrive\Documents\kirubai\WhatsApp Image 2026-04-16 at 2.57.36 PM.jpeg" 
+                     alt="Kirubai Physio Logo"
+                     class="clinic-logo"
+                     onerror="this.src='https://placehold.co/400x120/2A7F6E/ffffff?text=Kirubai+Rehab';">
+                <div class="logo-text ms-2">
+                    <div class="logo-main">Kirubai Physio</div>
+                    <div class="logo-tag">Rehabilitation Centre</div>
+                </div>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-2">
+                <li class="nav-item"><a class="nav-link px-2" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#about">About</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#supportServices">Support</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#services">Therapies</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#doctor">Therapist</a></li>
+                <li class="nav-item"><a class="nav-link px-2" href="#contact">Contact</a></li>
+                <li class="nav-item ms-lg-2"><a class="btn btn-terracotta btn-sm px-4" href="#contact"><i class="fas fa-calendar-check me-1"></i> Book Now</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Carousel -->
+<section id="home" style="padding-top: 95px;">
+    <div class="container pt-2 pb-2">
+        <div id="rehabCarousel" class="carousel slide carousel-fade shadow-lg rounded-5 overflow-hidden" data-bs-ride="carousel" data-aos="zoom-in">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#rehabCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#rehabCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#rehabCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active"><img src="https://vrxhealthcare.in/wp-content/uploads/2026/03/WhatsApp-Image-2026-03-20-at-4.02.44-PM-1024x683.jpeg" class="d-block w-100" alt="Physiotherapy"><div class="carousel-caption d-none d-md-block"><h3 class="fw-bold">Advanced Physiotherapy</h3><p>Personalized rehab & pain management</p></div></div>
+                <div class="carousel-item"><img src="https://images.pexels.com/photos/4101143/pexels-photo-4101143.jpeg?auto=compress&cs=tinysrgb&w=1600" class="d-block w-100" alt="Occupational Therapy"><div class="carousel-caption d-none d-md-block"><h3 class="fw-bold">Occupational & Speech Therapy</h3><p>Empowering daily living skills</p></div></div>
+                <div class="carousel-item"><img src="https://i0.wp.com/post.healthline.com/wp-content/uploads/2022/02/female-breathwork-therapist-1296-728-header.jpg?w=1155&h=1528" class="d-block w-100" alt="Counseling"><div class="carousel-caption d-none d-md-block"><h3 class="fw-bold">Psychological Counselling & Special Ed</h3><p>Holistic mental wellness</p></div></div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#rehabCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#rehabCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="container my-5 pt-4" data-aos="fade-up">
+    <div class="impact-card p-4 p-lg-5 rounded-5 shadow-lg">
+        <div class="row align-items-center g-4">
+            <div class="col-md-8" data-aos="fade-right">
+                <h2 class="section-title display-6 mb-4">💖 Our Journey of Compassion</h2>
+                <p class="fs-5"><strong>Kirubai Physio & Rehabilitation Centre</strong> was started with a great burden to help the physically and mentally challenged community. Dr. Edwin has been a great support to families, helping kids recover. The very scene of their behaviors brings tears to our eyes.</p>
+                
+            </div>
+           <div class="col-md-4 text-center" data-aos="zoom-in">
+    <div class="mx-auto" style="width: 160px; height: 160px; background: linear-gradient(145deg, #F5E2CF, #E8CFB5); display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <img src="https://kirubairehab.com/images/logo.png" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    
+</div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section - 30 Cards with fixed dimensions and proper alignment -->
+<section id="gallery" class="container my-5 py-4" data-aos="fade-up">
+    <div class="text-center mb-5" data-aos="fade-down">
+        <h2 class="section-title display-6">📸 Our Therapeutic Services Gallery</h2>
+        <p class="text-muted mt-3">Comprehensive care through 30+ specialized interventions with love and expertise</p>
+    </div>
+    <div class="row g-4">
+        <!-- 30 gallery cards with uniform image ratio and consistent height/width -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0"><div class="gallery-card"><img src="https://mjnaiduhospitals.com/wp-content/uploads/2025/01/post-surgery-physiotherapy-guide-1024x693.jpg" class="gallery-img" alt="Physiotherapy"><div class="card-body"><h5><i class="fas fa-lungs me-2 float-icon"></i>Physiotherapy</h5><p class="small text-muted">Restoring movement, reducing pain.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="50"><div class="gallery-card"><img src="https://medicine.wvu.edu/media/369128/dsc07448.jpg?anchor=center&mode=crop&width=600&height=337" class="gallery-img" alt="Occupational Therapy"><div class="card-body"><h5><i class="fas fa-puzzle-piece me-2 float-icon"></i>Occupational Therapy</h5><p class="small text-muted">Daily independence & motor skills.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100"><div class="gallery-card"><img src="https://pedigym.com/wp-content/uploads/2025/11/Trending-Topics-How-to-Promote-Effective-Communication-in-Childcare.jpg" class="gallery-img" alt="Sensory Integration"><div class="card-body"><h5><i class="fas fa-brain me-2 float-icon"></i>Sensory Integration</h5><p class="small text-muted">Processing sensory information.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150"><div class="gallery-card"><img src="https://inamdarhospital.com/wp-content/uploads/2024/05/Speech-Therapy.png" class="gallery-img" alt="Speech Therapy"><div class="card-body"><h5><i class="fas fa-comments me-2 float-icon"></i>Speech Therapy</h5><p class="small text-muted">Communication & articulation.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200"><div class="gallery-card"><img src="https://epaouydin3q.exactdn.com/wp-content/uploads/2024/02/Special-Needs-Learning.jpg?strip=all&lossy=1&ssl=1" class="gallery-img" alt="Special Education"><div class="card-body"><h5><i class="fas fa-graduation-cap me-2 float-icon"></i>Special Education</h5><p class="small text-muted">Customized learning plans.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250"><div class="gallery-card"><img src="https://kidscarehomehealth.com/wp-content/uploads/2024/09/KCHH-Neurodevelopmental-Therapy.jpg" class="gallery-img" alt="Neuro Therapy"><div class="card-body"><h5><i class="fas fa-nerd me-2 float-icon"></i>Neuro-Developmental</h5><p class="small text-muted">NDT for neurological conditions.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300"><div class="gallery-card"><img src="https://www.readingrockets.org/sites/default/files/styles/share_image/public/article/positive-behavior-strategies.jpg?itok=4ZmN6HEM" class="gallery-img" alt="Behavior Modification"><div class="card-body"><h5><i class="fas fa-chart-line me-2 float-icon"></i>Behavior Modification</h5><p class="small text-muted">Positive behavior strategies.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350"><div class="gallery-card"><img src="https://buxanicare.com/wp-content/uploads/2025/01/counseling-techniques-1.webp" class="gallery-img" alt="Psychological Counseling"><div class="card-body"><h5><i class="fas fa-heartbeat me-2 float-icon"></i>Psychological Counseling</h5><p class="small text-muted">Emotional well-being support.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400"><div class="gallery-card"><img src="https://cdn-images.understood.org/p0qf7j048i0q/Hr8tW456N9xhmj5OBhZXm/edb7c77354faaf7e96d123bcd91dd8e2/G1369912893.png" class="gallery-img" alt="Handwriting"><div class="card-body"><h5><i class="fas fa-pen-fancy me-2 float-icon"></i>Handwriting Improvement</h5><p class="small text-muted">Fine motor & legibility.</p></div></div></div>
+
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600"><div class="gallery-card"><img src="https://www.mobilitysolution.in/storage/uploads/products/pediatric-orthotic-devices-1710402852.webp" class="gallery-img" alt="Orthotics"><div class="card-body"><h5><i class="fas fa-shoe-prints me-2 float-icon"></i>Orthotics Recommendations</h5><p class="small text-muted">Custom support devices.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="650"><div class="gallery-card"><img src="https://static.wixstatic.com/media/7ff995_45cb3b62c91642e8b1108c1bedf0e77e~mv2.png/v1/fill/w_980,h_551,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/7ff995_45cb3b62c91642e8b1108c1bedf0e77e~mv2.png" class="gallery-img" alt="Fitness"><div class="card-body"><h5><i class="fas fa-dumbbell me-2 float-icon"></i>Fitness & Weight Reduction</h5><p class="small text-muted">Personalized fitness plans.</p></div></div></div>
+
+
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150"><div class="gallery-card"><img src="https://images.pexels.com/photos/4091245/pexels-photo-4091245.jpeg?auto=compress&cs=tinysrgb&w=600" class="gallery-img" alt="Geriatric Rehab"><div class="card-body"><h5>Geriatric Rehabilitation</h5><p class="small text-muted">Elderly mobility & fall prevention.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200"><div class="gallery-card"><img src="https://www.varmasayurvedics.com/wp-content/uploads/2023/07/Kizhi-1000x630.jpg" class="gallery-img" alt="Varma Therapy"><div class="card-body"><h5>Varma Therapy</h5><p class="small text-muted">Traditional energy healing.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250"><div class="gallery-card"><img src="https://www.heart.org/-/media/Images/Health-Topics/Cardiac-Rehab/therapist-with-senior-woman-exercising.jpg?sc_lang=en" class="gallery-img" alt="Cardiac Rehab"><div class="card-body"><h5>Cardiac Rehabilitation</h5><p class="small text-muted">Heart health recovery.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300"><div class="gallery-card"><img src="https://bridgesspeechcenter.ae/wp-content/uploads/2026/04/sports-injury-rehabilitation.webp" class="gallery-img" alt="Sports Injury"><div class="card-body"><h5>Sports Injury Management</h5><p class="small text-muted">Return to play safely.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350"><div class="gallery-card"><img src="https://autismspectrumnews.org/wp-content/uploads/2024/07/AdobeStock_227238191web.jpg" class="gallery-img" alt="Autism"><div class="card-body"><h5>Autism Intervention</h5><p class="small text-muted">Behavioral & communication support.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400"><div class="gallery-card"><img src="https://images.pexels.com/photos/5212348/pexels-photo-5212348.jpeg?auto=compress&cs=tinysrgb&w=600" class="gallery-img" alt="ADHD"><div class="card-body"><h5>ADHD Focus Training</h5><p class="small text-muted">Concentration & self-regulation.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="450"><div class="gallery-card"><img src="https://epaouydin3q.exactdn.com/wp-content/uploads/2024/02/Special-Needs-Learning.jpg?strip=all&lossy=1&ssl=1" class="gallery-img" alt="Learning Disability"><div class="card-body"><h5>Learning Disability Support</h5><p class="small text-muted">Customized academic strategies.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500"><div class="gallery-card"><img src="https://flintrehab-cdn.s3.us-east-2.amazonaws.com/uploads/2025/02/28104800/neuroplasticity-exercises-after-stroke.webp" class="gallery-img" alt="Stroke"><div class="card-body"><h5>Stroke Rehabilitation</h5><p class="small text-muted">Neuroplasticity & motor recovery.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="550"><div class="gallery-card"><img src="https://www.asterhospitals.in/sites/default/files/styles/optimize_images/public/2025-04/lifestyle-child-wheelchair%20%281%29.jpg.webp?itok=9C1QfA5Z" class="gallery-img" alt="Cerebral Palsy"><div class="card-body"><h5>Cerebral Palsy Therapy</h5><p class="small text-muted">Lifelong mobility & function.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600"><div class="gallery-card"><img src="https://www.hindustantimes.com/ht-img/img/2025/03/22/550x309/down_syndrome_1742642086241_1742642086549.jpg" class="gallery-img" alt="Down Syndrome"><div class="card-body"><h5>Down Syndrome Support</h5><p class="small text-muted">Developmental & social skills.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="650"><div class="gallery-card"><img src="https://images.pexels.com/photos/4101132/pexels-photo-4101132.jpeg?auto=compress&cs=tinysrgb&w=600" class="gallery-img" alt="Parent Counseling"><div class="card-body"><h5>Parental Guidance & Counseling</h5><p class="small text-muted">Empowering families.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700"><div class="gallery-card"><img src="https://images.everydayhealth.com/images/emotional-health/group-therapy-overview-guide-1440x810.jpg?sfvrsn=a74c6d44_5" class="gallery-img" alt="Group Therapy"><div class="card-body"><h5>Group Therapy Sessions</h5><p class="small text-muted">Peer support & social interaction.</p></div></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="750"><div class="gallery-card"><img src="https://kefihealthcare.com/wp-content/uploads/2024/11/physiotherapy.jpg" class="gallery-img" alt="Home Visits"><div class="card-body"><h5>Home-Based Therapy</h5><p class="small text-muted">Rehabilitation at your doorstep.</p></div></div></div>
+    </div>
+</section>
+
+<!-- Support Services Section -->
+<section id="supportServices" class="container my-5 py-3" data-aos="fade-up">
+    <div class="text-center mb-5" data-aos="fade-down"><h2 class="section-title display-6">🤝 Support Services for Physically Disabled</h2></div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4" data-aos="flip-left"><div class="support-card p-4"><i class="fas fa-info-circle fa-3x mb-3 float-icon"></i><h4 class="fs-5">Initial Information & Advice</h4><p>Free guidance on available services.</p></div></div>
+        <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="100"><div class="support-card p-4"><i class="fas fa-clipboard-list fa-3x mb-3 float-icon"></i><h4 class="fs-5">Needs Assessment (Free)</h4><p>No charge for evaluation.</p></div></div>
+        <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="200"><div class="support-card p-4"><i class="fas fa-coins fa-3x mb-3 float-icon"></i><h4 class="fs-5">Income-based Support</h4><p>Affordable care based on income.</p></div></div>
+        <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="300"><div class="support-card p-4"><i class="fas fa-address-card fa-3x mb-3 float-icon"></i><h4 class="fs-5">How to Access Services</h4><p>Contact local social work office.</p></div></div>
+        <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="400"><div class="support-card p-4"><i class="fas fa-comment-dots fa-3x mb-3 float-icon"></i><h4 class="fs-5">Feedback & Complaints</h4><p>We value your voice.</p></div></div>
+        <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-delay="500"><div class="support-card p-4"><i class="fas fa-phone-alt fa-3x mb-3 float-icon"></i><h4 class="fs-5">Local Social Work Office</h4><p>Seamless coordination.</p></div></div>
+    </div>
+</section>
+
+<!-- Doctor Profile -->
+<section id="doctor" class="container my-5 pt-3" data-aos="fade-up">
+    <div class="row align-items-center g-5">
+        <div class="col-md-5 text-center" data-aos="zoom-in"><div class="doc-img-circle mx-auto shadow"><i class="fas fa-user-md"></i></div><h3 class="mt-4 fw-bold">Dr. S. EDWIN RAJESH</h3><div class="d-flex flex-wrap justify-content-center gap-2 mt-3"><span class="badge-cert">B.P.T., D.S.-P.T.</span><span class="badge-cert">M.Sc(Psy)</span><span class="badge-cert">B.Ed (S.E)</span></div></div>
+        <div class="col-md-7" data-aos="fade-left"><div class="info-panel p-4 p-lg-5"><h4 class="section-title mb-3">🌟 Multi-Disciplinary Expert</h4><p>20+ years transforming lives through physiotherapy, rehabilitation psychology, Varma therapy, and special education.</p><div class="marquee-tag mt-3 mb-3"><div class="marquee-content">⭐ M.Sc Counselling ⭐ P.G Diploma Fitness ⭐ M.Sc (Varma) ⭐ Cardiac Rehab Specialist ⭐ Autism Specialist ⭐</div></div></div></div>
+    </div>
+</section>
+
+<!-- Core Therapies -->
+<section id="services" class="container my-5 py-4" data-aos="fade-up">
+    <div class="text-center mb-5"><h2 class="section-title display-6">✨ Our Core Therapies</h2></div>
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-lungs"></i></div><h4>Physiotherapy</h4><p>Musculoskeletal & neuro rehab</p></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-puzzle-piece"></i></div><h4>Occupational Therapy</h4><p>Sensory & daily living skills</p></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-comments"></i></div><h4>Speech Therapy</h4><p>Communication & fluency</p></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-graduation-cap"></i></div><h4>Special Education</h4><p>Custom learning plans</p></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-heartbeat"></i></div><h4>Psychological Counselling</h4><p>Mental wellness support</p></div></div>
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500"><div class="service-card p-4 text-center"><div class="card-img-icon mx-auto"><i class="fas fa-spa"></i></div><h4>Varma & Fitness</h4><p>Holistic vitality</p></div></div>
+    </div>
+</section>
+
+<!-- Timings & Contact -->
+<section class="container my-5"><div class="row g-4"><div class="col-md-6" data-aos="fade-right"><div class="info-panel p-4"><h3><i class="fas fa-clock me-2 float-icon"></i> Opening Hours</h3><ul class="list-unstyled mt-3"><li><i class="fas fa-sun me-2"></i>Morning: 9:30 AM – 3:30 PM</li><li><i class="fas fa-moon me-2"></i>Evening: 5:30 PM – 8:30 PM</li><li><i class="fas fa-calendar-week me-2"></i>Sunday Holiday</li><li class="mt-3"><i class="fas fa-home me-2 text-success"></i>HOUSE VISITS AVAILABLE</li></ul></div></div><div class="col-md-6" data-aos="fade-left"><div class="info-panel p-4"><h3><i class="fas fa-map-marker-alt me-2 float-icon"></i> Reach Us</h3><address>Kirubai Physio & Rehabilitation Center, No.37/4, Ponnan Kinaru Street, Villivakkam, Chennai – 600 049.<br><i class="fas fa-phone-alt me-2"></i> +91 98411 44904 / +91 4426177048/ 49 <br><i class="fas fa-envelope me-2"></i>kirubai_rehab@yahoo.co.in / info@kirubairehab.com</address></div></div></div></section>
+
+<!-- Contact Form -->
+<section id="contact" class="container my-5 pb-5"><div class="text-center mb-4" data-aos="fade-up"><h2 class="section-title display-6">📞 Schedule an Appointment</h2></div><div class="row justify-content-center"><div class="col-lg-8" data-aos="flip-up"><div class="card border-0 shadow rounded-5"><div class="card-body p-4 p-md-5"><form id="appointmentForm"><div class="row g-3"><div class="col-md-6"><input type="text" class="form-control" id="fullName" placeholder="Full Name" required></div><div class="col-md-6"><input type="tel" class="form-control" id="phoneNum" placeholder="Phone Number" required></div><div class="col-12"><textarea class="form-control" rows="3" id="messageReq" placeholder="Your message..."></textarea></div><div class="col-12 text-center"><button type="submit" class="btn btn-terracotta px-5 whatsapp-pulse"><i class="fab fa-whatsapp me-2"></i>Send via WhatsApp</button><div id="formFeedback" class="mt-3 small"></div></div></div></form></div></div></div></div></section>
+
+<footer class="pt-5 pb-4 mt-4" style="background: linear-gradient(115deg, #0A3D48, #0B2F38);"><div class="container"><div class="row"><div class="col-md-5"><h5 class="text-white"><i class="fas fa-hand-holding-medical me-2"></i>Kirubai Physio & Rehab</h5><p class="text-light">Committed to restoring function & hope.</p></div><div class="col-md-3"><h6 class="text-light">Quick Nav</h6><ul class="list-unstyled"><li><a href="#home" class="text-light text-decoration-none">Home</a></li><li><a href="#gallery" class="text-light text-decoration-none">Gallery</a></li><li><a href="#contact" class="text-light text-decoration-none">Contact</a></li></ul></div><div class="col-md-4"><h6 class="text-light">Working Hours</h6><p class="text-light">9:30AM-3:30PM, 5:30PM-8:30PM<br>Sunday Closed</p></div></div><hr class="bg-light opacity-25"><div class="text-center small text-light">© 2025 Kirubai Physio & Rehabilitation Centre — Villivakkam, Chennai.</div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: false, offset: 80, easing: 'ease-out-cubic' });
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('animatedLogoContainer')?.classList.add('animate-logo-center');
+        document.getElementById('iGiveCommunityBtn')?.addEventListener('click', (e) => { e.preventDefault(); alert("❤️ Thank you for your compassion! Redirecting to iGive community portal."); window.open("https://www.impactgiving.org/join", "_blank"); });
+        const form = document.getElementById('appointmentForm');
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName')?.value.trim();
+            const phone = document.getElementById('phoneNum')?.value.trim();
+            if(!name || !phone) { document.getElementById('formFeedback').innerHTML = '<span class="text-danger">Name and phone required.</span>'; return; }
+            window.open(`https://wa.me/9345205513?text=🏥 Kirubai Enquiry%0A👤 Name: ${encodeURIComponent(name)}%0A📞 Phone: ${phone}`, '_blank');
+            document.getElementById('formFeedback').innerHTML = '<span class="text-success"><i class="fab fa-whatsapp"></i> Redirecting to WhatsApp...</span>';
+            setTimeout(() => document.getElementById('formFeedback').innerHTML = '', 4000);
+        });
+        document.querySelectorAll('.nav-link, .btn-terracotta[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId && targetId !== '#') { const target = document.querySelector(targetId); if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); } }
+            });
+        });
+    });
+</script>
+</body>
+</html>
